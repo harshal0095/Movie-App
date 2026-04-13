@@ -36,7 +36,7 @@ function App() {
   const handleAddOrUpdateMovie = async (formData, id) => {
     const config = {
       headers: {
-        Authorization: `Bearer ${adminUser.token}`,
+        'user-id': adminUser ? adminUser._id : '',
       },
     };
     try {
@@ -57,7 +57,7 @@ function App() {
     if (window.confirm('Are you sure you want to delete this movie?')) {
       const config = {
         headers: {
-          Authorization: `Bearer ${adminUser.token}`,
+          'user-id': adminUser ? adminUser._id : '',
         },
       };
       try {
